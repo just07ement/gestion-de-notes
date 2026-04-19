@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteFlow | Gestion de Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar" aria-label="Navigation principale">
+        <div class="brand">
+          <span class="brand-mark">N</span>
+          <div>
+            <p class="brand-name">NoteFlow</p>
+            <p class="brand-tag">Gestion de notes claire et rapide</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="ghost-link" href="#notes">Voir les notes</a>
+          <a class="primary-link" href="#editor">Nouvelle note</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Application de bureau legere</p>
+          <h1>Organise tes idees, cours et rappels dans un espace simple.</h1>
+          <p class="hero-text">
+            Une interface pensee pour creer, retrouver et trier rapidement tes notes.
+            Cette base prepare la version 1 de ton application JavaScript.
+          </p>
+          <div class="hero-cta">
+            <a class="button button-primary" href="#editor">Commencer une note</a>
+            <a class="button button-secondary" href="#overview">Explorer l'interface</a>
+          </div>
+          <ul class="hero-stats" aria-label="Resume de l'application">
+            <li>
+              <strong data-stat="notes-count">0</strong>
+              <span>notes actives</span>
+            </li>
+            <li>
+              <strong data-stat="categories-count">0</strong>
+              <span>categories</span>
+            </li>
+            <li>
+              <strong data-stat="favorites-count">0</strong>
+              <span>notes favorites</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-panel" aria-label="Apercu de l'application">
+          <div class="panel-card floating-card">
+            <p class="panel-label">Apercu</p>
+            <h2>Tableau principal</h2>
+            <div class="mini-window">
+              <div class="mini-window-bar">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="mini-layout">
+                <aside class="mini-sidebar">
+                  <div class="mini-pill active"></div>
+                  <div class="mini-pill"></div>
+                  <div class="mini-pill"></div>
+                </aside>
+                <div class="mini-content">
+                  <div class="mini-note large"></div>
+                  <div class="mini-row">
+                    <div class="mini-note"></div>
+                    <div class="mini-note"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-card accent-card">
+            <p class="panel-label">Aujourd'hui</p>
+            <h3 data-summary-title>Aucune note pour le moment</h3>
+            <p data-summary-text>Cree ta premiere note pour commencer a organiser tes idees.</p>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="overview section-card" id="overview">
+        <div class="section-heading">
+          <p class="section-kicker">Vue generale</p>
+          <h2>Une structure d'interface claire pour la V1</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Creation rapide</h3>
+            <p>Un formulaire central pour ecrire un titre, un contenu, une categorie et des tags.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Recherche immediate</h3>
+            <p>Une barre dediee pour filtrer les notes selon un mot-cle ou une categorie.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Tri visuel</h3>
+            <p>Une liste pensee pour afficher les notes recentes, favorites ou archivees.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace" id="notes">
+        <aside class="sidebar section-card">
+          <div class="section-heading compact">
+            <p class="section-kicker">Navigation</p>
+            <h2>Collections</h2>
+          </div>
+          <ul class="menu-list" data-category-list>
+            <li class="menu-item active" data-category-filter="all">Toutes les notes <span>0</span></li>
+            <li class="menu-item" data-category-filter="favorites">Favoris <span>0</span></li>
+          </ul>
+        </aside>
+
+        <section class="notes-panel section-card">
+          <div class="panel-toolbar">
+            <div>
+              <p class="section-kicker">Liste</p>
+              <h2 data-notes-heading>Dernieres notes</h2>
+            </div>
+            <div class="toolbar-actions">
+              <input
+                type="search"
+                placeholder="Rechercher une note..."
+                aria-label="Rechercher une note"
+                data-search-input
+              >
+              <select aria-label="Trier les notes" data-sort-select>
+                <option value="recent">Plus recentes</option>
+                <option value="oldest">Plus anciennes</option>
+                <option value="alphabetical">Ordre alphabetique</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="notes-grid" data-notes-grid></div>
+        </section>
+      </section>
+
+      <section class="editor section-card" id="editor">
+        <div class="section-heading">
+          <p class="section-kicker">Editeur</p>
+          <h2>Creer une nouvelle note</h2>
+        </div>
+        <form class="note-form" data-note-form>
+          <label>
+            Titre
+            <input type="text" name="title" placeholder="Ex. Revision histoire" required>
+          </label>
+          <label>
+            Categorie
+            <input type="text" name="category" placeholder="Ex. Cours" required>
+          </label>
+          <label class="full-width">
+            Contenu
+            <textarea
+              rows="7"
+              name="content"
+              placeholder="Ecris ici les informations importantes..."
+              required
+            ></textarea>
+          </label>
+          <label>
+            Tags
+            <input type="text" name="tags" placeholder="Ex. examen, urgent">
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="favorite">
+            <span>Marquer comme favori</span>
+          </label>
+          <p class="form-feedback full-width" data-form-feedback aria-live="polite"></p>
+          <div class="form-actions full-width">
+            <button type="submit" class="button button-primary">Enregistrer</button>
+            <button type="reset" class="button button-secondary">Reinitialiser</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
